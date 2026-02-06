@@ -1,0 +1,37 @@
+.TH Duzyskrypt 1 "20.05.2024" "Version 1.0" "Michał Mrowicki"
+.SH NAME
+duzySkrypt1 \- Skrypt służący do pakowania, rozpakowywania i edycji istniejących archiwów.
+
+.SH SYNOPSIS
+.B duzySkrypt1
+[\fIOPCJE\fR]
+
+.SH DISCRIPTION
+Skrypt służy do pakowania, rozpakowywania i edycji archiwów. Edycja umożliwia dodawanie plików do archiwum, usuwanie plików z archiwum oraz zmianę nazwy archiwum.
+
+.SH OPTIONS
+.TP
+.B \-h, \-\-help
+wyświetlenie pomocy.
+.TP
+.B \-v, \-\-version
+wyświetlenie wersji skryptu.
+
+.SH AUTHOR
+Michał Mrowicki (s197982@student.pg.edu.pl)
+
+.SH REPORTING BUGS
+Informacje o napotkanych błędach można przesyłać na adres e-mali autora: 
+.br
+s197982@student.pg.edu.pl
+
+.SH COPYRIGHT
+Skrypt jest własnością Michał Mrowickiego. Używanie, kopiowanie i modyfikowanie tego skryptu jub jego fragmentów jest dozwolone wyłącznie za zgodą autora.
+
+.SH SEE ALSO
+.BR zip (1),
+.BR unzip (1),
+.BR zenity (1)
+
+
+

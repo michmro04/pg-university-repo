@@ -1,0 +1,152 @@
+from tkinter import *
+from tkinter import ttk, messagebox, filedialog
+from tkinter.messagebox import showinfo
+
+from gui.wizualizacja import Wizualizacja
+from pomocnicze.menedzer_plikow import MenedzerPlikow
+from pomocnicze.punkt import Punkt
+from symulacja.organizmy.rosliny.barszcz_sosnowskiego import BarszczSosnowskiego
+from symulacja.organizmy.rosliny.guarana import Guarana
+from symulacja.organizmy.rosliny.mlecz import Mlecz
+from symulacja.organizmy.rosliny.trawa import Trawa
+from symulacja.organizmy.rosliny.wilcze_jagody import WilczeJagody
+from symulacja.organizmy.zwierzeta.antylopa import Antylopa
+from symulacja.organizmy.zwierzeta.cyberowca import Cyberowca
+from symulacja.organizmy.zwierzeta.czlowiek import Czlowiek
+from symulacja.organizmy.zwierzeta.lis import Lis
+from symulacja.organizmy.zwierzeta.owca import Owca
+from symulacja.organizmy.zwierzeta.wilk import Wilk
+from symulacja.organizmy.zwierzeta.zolw import Zolw
+from symulacja.swiat import Swiat
+
+
+class Aplikacja(Tk):
+
+
+    TYTUL = "Symulacja"
+    DOMYSLNA_WYSOKOSC = 600
+    DOMYSLNA_SZEROKOSC = 600
+
+
+    def __init__(self, wysokosc: int, szerokosc: int):
+
+        super().__init__()
+
+        self._wizualizacja = Wizualizacja(self, int(Aplikacja.DOMYSLNA_WYSOKOSC * 9 / 10), self.__bazowySwiat())
+        self._menedzerPlikow = MenedzerPlikow()
+
+        self.geometry(f"{szerokosc}x{wysokosc}")
+        self.minsize(szerokosc, wysokosc)
+
+
+        self.title(Aplikacja.TYTUL)
+
+        self.__inicjujMenuGorne()
+
+        self.__inicjujPanelGlowny()
+
+        self._wizualizacja.paint()
+
+
+    def __inicjujMenuGorne(self):
+
+        menuBar = Menu(self)
+        menuNowy = Menu(menuBar, tearoff=False)
+        menuPlik = Menu(menuBar, tearoff=False)
+
+        menuNowy.add_command(label="Bazowy_Kartezjanski", command=self.__bazowyCallback)
+
+        menuNowy.add_command(label="Bazowy_Hex", command=self.__bazowyHexCallback)
+
+        menuPlik.add_command(label="Wczytaj", command=self.__wczytajCallback)
+        menuPlik.add_command(label="Zapisz", command=self.__zapiszCallback)
+
+        menuBar.add_cascade(label="Nowy", menu=menuNowy)
+        menuBar.add_cascade(label="Plik", menu=menuPlik)
+
+        self.config(menu=menuBar)
+
+
+    def __inicjujPanelGlowny(self):
+
+        self._wizualizacja.pack()
+
+        panelGuziki = PanedWindow()
+
+
+        turaButton = Button(panelGuziki, text="nastepna tura", command=self.__nastepnaTuraCallback)
+        dziennikButton =  Button(panelGuziki, text="dziennik", command=self.__dziennikCallback)
+
+        panelGuziki.add(turaButton)
+        panelGuziki.add(dziennikButton)
+        panelGuziki.pack()
+
+
+    def __bazowyCallback(self):
+
+        self._wizualizacja.setSwiat(self.__bazowySwiat())
+
+
+    def __wczytajCallback(self):
+
+        fname = filedialog.askopenfilename()
+
+        if fname == "":
+            return
+
+        sw = self._menedzerPlikow.wczytaj(fname)
+
+        if sw is None:
+            messagebox.showerror("Blad","blad pliku")
+            return
+
+        self._wizualizacja.setSwiat(sw)
+
+    def __bazowyHexCallback(self):
+
+        self._wizualizacja.setSwiat(self.__bazowySwiat(Swiat.Typ.HEX))
+
+
+    def __zapiszCallback(self):
+
+        fname = filedialog.asksaveasfilename()
+
+        if fname == "":
+            return
+
+        self._menedzerPlikow.zapisz(self._wizualizacja.getSwiat(), fname)
+
+
+    def __nastepnaTuraCallback(self):
+
+        self._wizualizacja.nastepnaTura()
+        self._wizualizacja.paint()
+
+    def __dziennikCallback(self):
+        dziennik = self._wizualizacja.getDziennik().wypisz()
+        showinfo("Dziennik", dziennik)
+
+    def __bazowySwiat(self, typ = Swiat.Typ.KARTEZJANSKI):
+        return Swiat(20, 20, [
+
+            Wilk(Punkt(1,1)),
+            Wilk(Punkt(2, 2)),
+            Trawa(Punkt(4,4)),
+            Trawa(Punkt(4, 2)),
+            Trawa(Punkt(10, 10)),
+            Owca(Punkt(14,14)),
+            Owca(Punkt(13, 14)),
+            Mlecz(Punkt(9,4)),
+            WilczeJagody(Punkt(12,14)),
+            Guarana(Punkt(17,17)),
+            BarszczSosnowskiego(Punkt(17, 5)),
+            Antylopa(Punkt(13,4)),
+            Lis(Punkt(12, 12)),
+            Czlowiek(Punkt(5,5)),
+            Cyberowca(Punkt(7,9)),
+
+        ], typ)
+
+    def __pustySwiat(self):
+
+        return Swiat(20,20)

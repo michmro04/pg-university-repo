@@ -1,0 +1,122 @@
+# ========================
+# OS & System Files
+# ========================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# ========================
+# Visual Studio (C++)
+# ========================
+.vs/
+*.user
+*.userosscache
+*.sln.docstates
+*.suo
+*.opensdf
+*.sdf
+*.cache
+*.out
+debug/
+release/
+x64/
+x86/
+*.db
+*.opendsb
+*.tlog
+*.idb
+*.pdb
+*.ilk
+*.obj
+*.exe
+*.dll
+*.ipch
+
+# ========================
+# Visual Studio Code
+# ========================
+.vscode/
+*.code-workspace
+
+# ========================
+# Java & IntelliJ IDEA
+# ========================
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+build/
+bin/
+*.class
+*.log
+*.jar
+*.war
+*.ear
+
+# ========================
+# Python
+# ========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.pytest_cache/
+.coverage
+htmlcov/
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ========================
+# Swift & Xcode (macOS)
+# ========================
+build/
+*.rotated
+*.derivedData
+*.xcuserstate
+*.ide
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# ========================
+# Enterprise Architect & Modeling
+# ========================
+*.ldb
+*.laccdb
+.~*
+
+# ========================
+# Temporary & Backup Files
+# ========================
+*.bak
+*.tmp
+*.swp
+*~

@@ -1,0 +1,14 @@
+MN_Lab4_Michał_Mrowicki_197982
+
+Uzyskane wyniki:
+x1 = 4.7124;
+x2 = 6.2832;
+y1 = -137579;
+y2 = -2.44929e-16;
+
+Wnioski:
+ - Punkt x1 równy 4,5 jest bliski wartości pi/2+pi. Funkcja fzero() szuka pierwszej zmiany znaku od podanego punktu i w tym miejscu wyznacza miejsce zerowe. W podanym punkcie x1 tan(x) ma asymptotę pionową więc nie możemy uzyskać wartości, ponieważ w tym miejscu dziedzina funkcji tan(x) jest nieciągła. 
+
+- Punkt x2 równe 6 jest bardzo bliskie wartość 2pi, ale nie jest dokładną wartością 2pi. Funkcja tan(x) ma miejsca zerowe w punktach x = n*pi, gdzie n należy do liczb całkowitych. Z tego powodu otrzymujemy wynik -2.44929e-16, który jest bardzo dobrym przybliżeniem 0, więc w tym przypadku nasz algorytm zadziałał poprawnie.
+
+- wybór punktu startowego ma kluczowe znaczenie dla poprawnego działania funkcji fzero,
